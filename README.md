@@ -1,70 +1,145 @@
-# Getting Started with Create React App
+# AI PowerPoint Chat Generator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, AI-powered chat application that generates and edits PowerPoint presentations using natural language. Built with React and integrated with Google's Gemini AI.
 
-## Available Scripts
+## 🌟 Features
 
-In the project directory, you can run:
+### Core Features
+- **Chat-Based Interface**: Intuitive chat UI similar to MagicSlides AI
+- **AI-Powered Generation**: Uses Gemini 2.0 Flash for intelligent content creation
+- **Real-Time Preview**: Live preview of generated presentation slides
+- **Dynamic Editing**: Update presentations through conversational prompts
+- **Download Support**: Export presentations as JSON (ready for PPTX conversion)
 
-### `npm start`
+### Additional Features
+- **Chat History**: All conversations are preserved during the session
+- **Clear Chat**: Reset and start fresh anytime
+- **Responsive Design**: Works seamlessly on desktop and tablet devices
+- **Error Handling**: Graceful error messages and API validation
+- **Example Prompts**: Quick-start examples for new users
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🚀 Quick Start
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Prerequisites
+- Node.js 16+ and npm/yarn
+- Google Gemini API Key ([Get one here](https://makersuite.google.com/app/apikey))
 
-### `npm test`
+### Installation
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. **Clone the repository**
+```bash
+git clone https://github.com/yourusername/ai-ppt-generator.git
+cd ai-ppt-generator
+```
 
-### `npm run build`
+2. **Install dependencies**
+```bash
+npm install
+# or
+yarn install
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+3. **Start the development server**
+```bash
+npm start
+# or
+yarn start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+4. **Open your browser**
+Navigate to `http://localhost:3000`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 📖 Usage Instructions
 
-### `npm run eject`
+### Getting Started
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. **Enter API Key**: On first launch, enter your Gemini API key
+2. **Create Presentation**: Type what you want in the chat (e.g., "Create a presentation about climate change")
+3. **View Preview**: See your presentation in the right panel
+4. **Edit Content**: Ask for changes (e.g., "Add a slide about renewable energy")
+5. **Download**: Click the Download button to save your presentation
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Example Prompts
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+**Creating Presentations:**
+- "Create a 5-slide presentation about machine learning"
+- "Make a sales pitch for a project management tool"
+- "Generate a marketing strategy for a startup"
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+**Editing Presentations:**
+- "Add a slide about pricing"
+- "Make the introduction more engaging"
+- "Change slide 3 to focus on benefits instead of features"
+- "Add more details to the conclusion"
 
-## Learn More
+## 🛠️ Tech Stack
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **Frontend**: React 18 with Hooks
+- **Styling**: Tailwind CSS
+- **Icons**: Lucide React
+- **AI Model**: Google Gemini 2.0 Flash
+- **API**: Gemini REST API
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 📁 Project Structure
 
-### Code Splitting
+```
+ai-ppt-generator/
+├── public/
+│   └── index.html
+├── src/
+│   ├── App.js              # Main application component
+│   ├── index.js            # Entry point
+│   └── index.css           # Global styles
+├── package.json
+└── README.md
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🔧 Configuration
 
-### Analyzing the Bundle Size
+### API Key Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+The application requires a Gemini API key. You can obtain one from:
+- [Google AI Studio](https://makersuite.google.com/app/apikey)
 
-### Making a Progressive Web App
+The key is stored in memory during the session and is not persisted.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Environment Variables (Optional)
 
-### Advanced Configuration
+For production deployment, you can use environment variables:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```bash
+REACT_APP_GEMINI_API_KEY=your_api_key_here
+```
 
-### Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🎨 Customization
 
-### `npm run build` fails to minify
+### Changing AI Model
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+To use a different Gemini model, update the API endpoint in `App.js`:
+
+```javascript
+const response = await fetch(
+  `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=${apiKey}`,
+  // Change model name here ^^
+);
+```
+
+## 📄 License
+
+MIT License - feel free to use this project for your assessment or personal use.
+
+## 👤 Author
+
+[Nandhakumar]
+- GitHub: [@Nandhakumar-rg](https://github.com/Nandhakumar-rg)
+
+## 🙏 Acknowledgments
+
+- Google Gemini AI for the powerful language model
+- MagicSlides AI for UI inspiration
+- Lucide React for beautiful icons
+
+---
+
+**Note**: This is an assessment project demonstrating AI integration, React development, and modern UI/UX practices.
